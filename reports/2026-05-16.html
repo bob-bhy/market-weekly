@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美股周度研究报告 · 2026-05-16</title>
+<style>
+  :root{--bg:#FAFAF9;--bg-card:#FFF;--bg-code:#F5F4F0;--border:#E8E6E1;--text:#1A1917;--text-2:#6B6760;--text-3:#A09D99;--accent:#D97706;--green:#059669;--green-bg:#ECFDF5;--yellow:#B45309;--yellow-bg:#FFFBEB;--red:#DC2626;--red-bg:#FEF2F2;--blue:#2563EB;--blue-bg:#EFF6FF;--font:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;--mono:"SF Mono","JetBrains Mono","Fira Code",monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;font-size:14px}
+  .page{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+  .header{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:32px}
+  .header-meta{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .badge{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);background:var(--bg-code);border:1px solid var(--border);border-radius:4px;padding:2px 7px}
+  .header h1{font-size:22px;font-weight:600;letter-spacing:-.3px}
+  .header .sub{font-size:13px;color:var(--text-3);margin-top:4px}
+  .verdict{background:var(--text);color:#fff;border-radius:10px;padding:20px 24px;margin-bottom:28px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .verdict-item label{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.5;margin-bottom:4px}
+  .verdict-item .val{font-size:16px;font-weight:600}
+  .verdict-item .val.up{color:#34D399}.verdict-item .val.warn{color:#FBBF24}.verdict-item .val.down{color:#F87171}
+  .verdict-conclusion{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:14px;font-size:13px;opacity:.85;line-height:1.5}
+  .verdict-conclusion strong{color:#FCD34D}
+  .index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:28px}
+  .index-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+  .index-card .name{font-size:11px;color:var(--text-3);font-weight:500;margin-bottom:4px}
+  .index-card .price{font-size:16px;font-weight:600;font-family:var(--mono)}
+  .index-card .chg{font-size:12px;font-weight:500;margin-top:2px}
+  .chg.pos{color:var(--green)}.chg.neg{color:var(--red)}.chg.neu{color:var(--text-3)}
+  .section{margin-bottom:28px}
+  .section-title{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-bottom:8px}
+  .event-card{border-left:3px solid var(--border);padding-left:14px;margin-bottom:16px}
+  .event-card.high{border-left-color:var(--red)}.event-card.med{border-left-color:var(--accent)}.event-card.low{border-left-color:var(--green)}
+  .event-title{font-weight:600;font-size:14px;margin-bottom:4px}
+  .event-fact{font-size:13px;color:var(--text-2);margin-bottom:6px}
+  .event-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:4px;border:1px solid}
+  .tag.impact-pos{color:var(--green);border-color:#A7F3D0;background:var(--green-bg)}
+  .tag.impact-neg{color:var(--red);border-color:#FECACA;background:var(--red-bg)}
+  .tag.impact-warn{color:var(--yellow);border-color:#FDE68A;background:var(--yellow-bg)}
+  .tag.source{color:var(--text-3);border-color:var(--border);background:var(--bg-code);font-family:var(--mono);font-size:10px}
+  .tag.action-yes{color:var(--red);border-color:#FECACA;background:var(--red-bg)}
+  .liq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .liq-item{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+  .liq-item .l-label{font-size:11px;color:var(--text-3);margin-bottom:4px}
+  .liq-item .l-val{font-size:15px;font-weight:700;font-family:var(--mono)}
+  .liq-item .l-trend{font-size:11px;color:var(--text-3);margin-top:3px}
+  .liq-item .l-trend.up{color:var(--red)}.liq-item .l-trend.down{color:var(--green)}
+  .credit-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bg-code)}
+  .credit-row:last-child{border-bottom:none}
+  .credit-name{font-size:13px;font-weight:500}
+  .credit-val{font-family:var(--mono);font-size:14px;font-weight:700}
+  .credit-interp{font-size:11px;color:var(--text-3);margin-top:2px}
+  .credit-status{font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px}
+  .credit-status.ok{background:var(--green-bg);color:var(--green)}
+  .credit-status.warn{background:var(--yellow-bg);color:var(--yellow)}
+  .credit-status.alert{background:var(--red-bg);color:var(--red)}
+  .internal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .internal-item{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+  .internal-label{font-size:11px;color:var(--text-3);margin-bottom:4px}
+  .internal-val{font-size:15px;font-weight:700}
+  .internal-note{font-size:11px;color:var(--text-2);margin-top:3px}
+  .risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+  .risk-item{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px}
+  .risk-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px}
+  .risk-dot.green{background:var(--green);box-shadow:0 0 6px rgba(5,150,105,.4)}
+  .risk-dot.yellow{background:#F59E0B;box-shadow:0 0 6px rgba(245,158,11,.4)}
+  .risk-dot.red{background:var(--red);box-shadow:0 0 6px rgba(220,38,38,.4)}
+  .risk-name{font-size:12px;font-weight:600;margin-bottom:2px}
+  .risk-desc{font-size:11px;color:var(--text-2)}
+  .score-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .score-item{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+  .score-bar-wrap{flex:1}
+  .score-label{font-size:12px;color:var(--text-2);margin-bottom:5px}
+  .score-bar-bg{height:5px;background:var(--bg-code);border-radius:3px}
+  .score-bar{height:5px;border-radius:3px}
+  .score-bar.s1{background:var(--green)}.score-bar.s2{background:#84CC16}.score-bar.s3{background:var(--accent)}.score-bar.s4{background:#EA580C}.score-bar.s5{background:var(--red)}
+  .score-num{font-size:18px;font-weight:700;font-family:var(--mono);min-width:28px;text-align:right}
+  .score-total-card{background:var(--text);color:#fff;border-radius:8px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+  .score-total-val{font-size:28px;font-weight:700;font-family:var(--mono)}
+  .score-era{font-size:14px;font-weight:600;color:#FBBF24}
+  .holdings-table{width:100%;border-collapse:collapse;font-size:13px}
+  .holdings-table th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);padding:6px 10px;border-bottom:1px solid var(--border)}
+  .holdings-table td{padding:10px;border-bottom:1px solid var(--bg-code);vertical-align:top}
+  .holdings-table tr:last-child td{border-bottom:none}
+  .action-badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;white-space:nowrap}
+  .action-badge.hold{background:var(--blue-bg);color:var(--blue)}
+  .action-badge.trim{background:var(--yellow-bg);color:var(--yellow)}
+  .action-badge.stop{background:var(--red-bg);color:var(--red)}
+  .action-badge.hedge{background:#F3E8FF;color:#7C3AED}
+  .action-badge.watch{background:var(--bg-code);color:var(--text-2)}
+  .ticker{font-family:var(--mono);font-weight:700;font-size:13px}
+  .scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .scenario-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+  .scenario-card.up{border-top:3px solid var(--green)}.scenario-card.side{border-top:3px solid var(--accent)}.scenario-card.down{border-top:3px solid var(--red)}
+  .scenario-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .scenario-card.up .scenario-label{color:var(--green)}.scenario-card.side .scenario-label{color:var(--yellow)}.scenario-card.down .scenario-label{color:var(--red)}
+  .scenario-prob{font-size:24px;font-weight:700;font-family:var(--mono)}
+  .scenario-trigger{font-size:11px;color:var(--text-2);margin-top:8px;line-height:1.5}
+  .scenario-do{margin-top:8px;font-size:11px}
+  .scenario-do strong{color:var(--text);font-weight:600;display:block;margin-bottom:3px}
+  .action-item{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--bg-code)}
+  .action-item:last-child{border-bottom:none}
+  .action-num{width:22px;height:22px;background:var(--text);color:#fff;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+  .action-body .a-title{font-weight:600;font-size:14px}
+  .action-body .a-meta{font-size:12px;color:var(--text-2);margin-top:4px}
+  .a-urgent{color:var(--red);font-weight:600}
+  .inflect-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--bg-code);font-size:13px}
+  .inflect-item:last-child{border-bottom:none}
+  .inflect-num{font-family:var(--mono);font-size:11px;color:var(--text-3);min-width:20px;margin-top:2px}
+  .inflect-name{font-weight:600;margin-bottom:2px}
+  .inflect-desc{font-size:12px;color:var(--text-2)}
+  .data-note{font-size:11px;color:var(--text-3);margin-top:6px}
+  .footer{border-top:1px solid var(--border);padding-top:16px;margin-top:40px;font-size:11px;color:var(--text-3);display:flex;justify-content:space-between;align-items:center}
+  @media(max-width:640px){.verdict{grid-template-columns:1fr 1fr}.score-grid,.scenario-grid,.internal-grid{grid-template-columns:1fr}.liq-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav style="position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 20px;font-size:13px;display:flex;align-items:center;gap:8px;">
+  <a href="../index.html" style="color:var(--accent);text-decoration:none;font-weight:600;">&larr; 全部报告</a>
+  <span style="color:var(--text-3);">&middot;</span>
+  <span style="color:var(--text-3);font-family:var(--mono);">2026-05-16</span>
+</nav>
+<div class="page">
+
+  <div class="header">
+    <div class="header-meta">
+      <span class="badge">Macro AI Research</span>
+      <span class="badge">Weekly</span>
+    </div>
+    <h1>美股周度研究报告</h1>
+    <div class="sub">复盘周期：2026年5月11日—5月15日 &middot; 数据截止：2026年5月15日收盘 &middot; 本周无休市</div>
+  </div>
+
+  <!-- Verdict -->
+  <div class="verdict">
+    <div class="verdict-item">
+      <label>市场状态</label>
+      <div class="val warn">顶部震荡 / 出现裂缝</div>
+    </div>
+    <div class="verdict-item">
+      <label>AI 泡沫阶段</label>
+      <div class="val down">2000 Q1 顶部附近</div>
+    </div>
+    <div class="verdict-item">
+      <label>泡沫评分</label>
+      <div class="val down">35 / 55 &nbsp;<span style="font-size:12px;opacity:.6">&uarr;+4</span></div>
+    </div>
+    <div class="verdict-conclusion">
+      <strong>下周操作指引：</strong>防守为主。SPX 7,500 / Dow 50,000 / NDX 30,000 三大整数关口全部冲高回落，10Y 飙升至 4.58%，市场宽度急剧恶化（235 新低 vs 120 新高）。美中关税降至 30% 提供短期缓冲，但 Anthropic 估值飙到 $900B + IPO 管道扩至 $3.5T = 顶部信号加强。保护利润，不追高。
+    </div>
+  </div>
+
+  <!-- Index Row -->
+  <div class="index-grid">
+    <div class="index-card">
+      <div class="name">S&amp;P 500</div>
+      <div class="price">~7,500</div>
+      <div class="chg neu">周 ~平 &middot; 周四 ATH 后回落</div>
+    </div>
+    <div class="index-card">
+      <div class="name">Dow Jones</div>
+      <div class="price">~50,000</div>
+      <div class="chg neu">首破 50K 后回落</div>
+    </div>
+    <div class="index-card">
+      <div class="name">Nasdaq-100</div>
+      <div class="price">~30,000</div>
+      <div class="chg neg">接近 30K 未破，周五 -1.2%</div>
+    </div>
+    <div class="index-card">
+      <div class="name">VIX</div>
+      <div class="price">18.43</div>
+      <div class="chg neg">&uarr;+6.78%（周五跳升）</div>
+    </div>
+    <div class="index-card">
+      <div class="name">10Y 美债</div>
+      <div class="price">4.58%</div>
+      <div class="chg neg">&uarr; 近一年最高</div>
+    </div>
+    <div class="index-card">
+      <div class="name">DXY 美元</div>
+      <div class="price">99.27</div>
+      <div class="chg neu">基本持平</div>
+    </div>
+    <div class="index-card">
+      <div class="name">HY OAS</div>
+      <div class="price">~279bps</div>
+      <div class="chg neu">未明显扩张</div>
+    </div>
+  </div>
+
+  <!-- 5 Key Events -->
+  <div class="section">
+    <div class="section-title">本周真正重要的5件事</div>
+
+    <div class="event-card high">
+      <div class="event-title">① 美中关税大幅削减：US 145%→30%，China 125%→10%</div>
+      <div class="event-fact">5月12日宣布贸易休战；5月14-15日 Trump-Xi 北京峰会。Jensen Huang / Elon Musk / Tim Cook 随行。Reuters 报道华盛顿已批准 Nvidia H200 出口多家中国企业。但 USTR 称出口管制"不是主要议题"。</div>
+      <div class="event-tags">
+        <span class="tag impact-pos">利多：科技/半导体供应链</span>
+        <span class="tag impact-warn">可能是临时性休战（3个月窗口）</span>
+        <span class="tag action-yes">改变计划：短期风险偏好提升但不能追高</span>
+        <span class="tag source">CNBC / Al Jazeera 2026-05-14-15</span>
+      </div>
+    </div>
+
+    <div class="event-card high">
+      <div class="event-title">② SPX 7,500 / Dow 50,000 / NDX ~30,000 三大整数关口冲高回落</div>
+      <div class="event-fact">周四同时创历史新高，周五全线回落（NDX -1.2%, SPX -0.9%, Dow -0.8%）。10Y 收益率飙至 4.58%（近一年最高）是直接触发因素。</div>
+      <div class="event-tags">
+        <span class="tag impact-neg">技术面：三重整数关口压力</span>
+        <span class="tag impact-neg">利率压力加剧</span>
+        <span class="tag action-yes">改变计划：确认顶部震荡格局</span>
+        <span class="tag source">Motley Fool / 247WallSt 2026-05-15</span>
+      </div>
+    </div>
+
+    <div class="event-card high">
+      <div class="event-title">③ Anthropic 估值飙至 $900B+，在谈 $30-50B 融资；IPO 管道扩至 ~$3.5T</div>
+      <div class="event-fact">Anthropic 年化收入从 $9B 飙至 $44B；与 SpaceX 合作获得 300MW Colossus 1 数据中心容量。加上 SpaceX $1.75T + OpenAI $852B，IPO 管道总市值约 $3.5T（上周为 $2.9T）。</div>
+      <div class="event-tags">
+        <span class="tag impact-neg">市场流动性抽血压力升级</span>
+        <span class="tag impact-warn">估值加速 = 泡沫加速</span>
+        <span class="tag action-yes">改变计划：对冲需求更紧迫</span>
+        <span class="tag source">TradingKey 2026-05-14</span>
+      </div>
+    </div>
+
+    <div class="event-card med">
+      <div class="event-title">④ LITE 纳入 Nasdaq 100 + NVIDIA $2B 投资，单日 +16.5%</div>
+      <div class="event-fact">5月11日 LITE 从 $903→$1,053。Jefferies 上调目标至 $1,200。但 GF Value 模型显示当前价格较内在价值高估 972%。随后回调至 $986。</div>
+      <div class="event-tags">
+        <span class="tag impact-pos">利多 LITE 持仓</span>
+        <span class="tag impact-warn">极度高估，GF Value $91 vs 现价 $986</span>
+        <span class="tag source">Yahoo Finance / GuruFocus 2026-05-11-14</span>
+      </div>
+    </div>
+
+    <div class="event-card high">
+      <div class="event-title">⑤ 市场宽度急剧恶化：235 新低 vs 120 新高，Goldman 宽度指标为 2023 年来最弱</div>
+      <div class="event-fact">仅 5.6% 的 SPX 成分股创 52 周新高；新高从 10%→2.5%；周上涨家数从 63.7%→50%。指数新高掩盖下的内部分化严重加剧。</div>
+      <div class="event-tags">
+        <span class="tag impact-neg">经典顶部信号：宽度背离</span>
+        <span class="tag impact-neg">Goldman 宽度自 2023 年底最弱</span>
+        <span class="tag action-yes">改变计划：必须降低风险敞口</span>
+        <span class="tag source">TheStreet Pro / ChartMill 2026-05</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liquidity -->
+  <div class="section">
+    <div class="section-title">流动性</div>
+    <div class="liq-grid">
+      <div class="liq-item">
+        <div class="l-label">10Y 美债收益率</div>
+        <div class="l-val">4.58%</div>
+        <div class="l-trend up">&uarr; 近一年最高（+10bps 周五）</div>
+      </div>
+      <div class="liq-item">
+        <div class="l-label">30Y 美债收益率</div>
+        <div class="l-val">&gt;5.0%</div>
+        <div class="l-trend up">&uarr; 维持 5% 以上（上周已突破）</div>
+      </div>
+      <div class="liq-item">
+        <div class="l-label">VIX</div>
+        <div class="l-val">18.43</div>
+        <div class="l-trend up">&uarr; +6.78%（从 17.3 升至 18.4）</div>
+      </div>
+      <div class="liq-item">
+        <div class="l-label">美元指数 DXY</div>
+        <div class="l-val">99.27</div>
+        <div class="l-trend">&rarr; 基本持平</div>
+      </div>
+      <div class="liq-item">
+        <div class="l-label">HY OAS</div>
+        <div class="l-val">~279bps</div>
+        <div class="l-trend">&rarr; 未明显扩张</div>
+      </div>
+      <div class="liq-item">
+        <div class="l-label">IG OAS</div>
+        <div class="l-val">~80bps</div>
+        <div class="l-trend">&rarr; 历史低位持平</div>
+      </div>
+    </div>
+    <div class="data-note">来源：Trading Economics / FRED / Yahoo Finance / CNBC，2026-05-15。VVIX、Fed 资产负债表、ON RRP 数据无法通过免费搜索验证。</div>
+  </div>
+
+  <!-- Credit Chain -->
+  <div class="section">
+    <div class="section-title">信用链</div>
+    <div class="card">
+      <div class="credit-row">
+        <div><div class="credit-name">HY OAS（高收益利差）</div><div class="credit-interp">~279bps，历史低位附近，未对利率上行做出反应（暂时）</div></div>
+        <div style="text-align:right"><div class="credit-val">~279bps</div><div class="credit-status ok">&check; 无压力</div></div>
+      </div>
+      <div class="credit-row">
+        <div><div class="credit-name">IG OAS（投资级利差）</div><div class="credit-interp">~80bps，BBB ~100bps，AA ~50bps</div></div>
+        <div style="text-align:right"><div class="credit-val">~80bps</div><div class="credit-status ok">&check; 无压力</div></div>
+      </div>
+      <div class="credit-row">
+        <div><div class="credit-name">10Y 美债收益率</div><div class="credit-interp">4.58%，近一年最高，战争通胀驱动。对科技估值和杠杆借款人构成压力。</div></div>
+        <div style="text-align:right"><div class="credit-val">4.58%</div><div class="credit-status alert">&starf; 警报</div></div>
+      </div>
+      <div class="credit-row">
+        <div><div class="credit-name">Amazon 自由现金流</div><div class="credit-interp">$200B capex 预计导致 2026 年 FCF 转负（来源：CNBC）</div></div>
+        <div style="text-align:right"><div class="credit-val">转负</div><div class="credit-status warn">&starf; 注意</div></div>
+      </div>
+      <div class="credit-row">
+        <div><div class="credit-name">Mega IPO 融资管道</div><div class="credit-interp">SpaceX $1.75T + OpenAI $852B + Anthropic $900B+ = ~$3.5T（上周 $2.9T）</div></div>
+        <div style="text-align:right"><div class="credit-val">$3.5T</div><div class="credit-status alert">&starf; 高风险</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Market Internals -->
+  <div class="section">
+    <div class="section-title">内部结构</div>
+    <div class="internal-grid">
+      <div class="internal-item">
+        <div class="internal-label">52 周新高 vs 新低</div>
+        <div class="internal-val" style="color:var(--red)">120 高 / 235 低</div>
+        <div class="internal-note">指数在历史高位，新低却多于新高——经典宽度背离</div>
+      </div>
+      <div class="internal-item">
+        <div class="internal-label">SPX 成分股创 52 周新高</div>
+        <div class="internal-val" style="color:var(--red)">仅 5.6%</div>
+        <div class="internal-note">极端窄幅集中。新高比例从 10% 暴跌至 2.5%</div>
+      </div>
+      <div class="internal-item">
+        <div class="internal-label">Goldman 宽度指标</div>
+        <div class="internal-val" style="color:var(--red)">2023 年底以来最弱</div>
+        <div class="internal-note">三个月参与度基础不再扩展</div>
+      </div>
+      <div class="internal-item">
+        <div class="internal-label">周上涨 / 下跌家数</div>
+        <div class="internal-val" style="color:var(--accent)">50% / 48.7%</div>
+        <div class="internal-note">从 63.7%/35.2% 恶化至接近 1:1</div>
+      </div>
+      <div class="internal-item">
+        <div class="internal-label">板块轮动信号</div>
+        <div class="internal-val" style="color:var(--accent)">AI 芯片内部分化</div>
+        <div class="internal-note">Intel/AMD 翻倍 vs NVDA 仅 +15% YTD，资金在 AI 内部轮动</div>
+      </div>
+      <div class="internal-item">
+        <div class="internal-label">周五冲高回落</div>
+        <div class="internal-val" style="color:var(--red)">NDX -1.2%</div>
+        <div class="internal-note">SPX -0.9%, Dow -0.8%。三大整数关口同时冲高回落</div>
+      </div>
+    </div>
+    <div class="data-note">来源：TheStreet Pro / ChartMill / Motley Fool / Goldman Sachs，2026-05。</div>
+  </div>
+
+  <!-- Risk Lights -->
+  <div class="section">
+    <div class="section-title">风险灯</div>
+    <div class="risk-grid">
+      <div class="risk-item"><div class="risk-dot green"></div><div><div class="risk-name">AI 真实需求</div><div class="risk-desc">AMD 数据中心 +57%，CRCL USDC +263%，需求仍然真实</div></div></div>
+      <div class="risk-item"><div class="risk-dot green"></div><div><div class="risk-name">美中地缘（改善）</div><div class="risk-desc">关税 145%→30%，H200 出口获批。短期缓解。</div></div></div>
+      <div class="risk-item"><div class="risk-dot green"></div><div><div class="risk-name">信用利差</div><div class="risk-desc">HY OAS ~279bps，IG ~80bps，暂无系统性压力</div></div></div>
+      <div class="risk-item"><div class="risk-dot yellow"></div><div><div class="risk-name">VIX 波动率</div><div class="risk-desc">从 17.3→18.4，+6.78%，进入警戒区但未恐慌</div></div></div>
+      <div class="risk-item"><div class="risk-dot yellow"></div><div><div class="risk-name">AI 估值拉伸</div><div class="risk-desc">LITE GF Value 高估 972%，MRVL 43x PE，RKLB 超目标价</div></div></div>
+      <div class="risk-item"><div class="risk-dot yellow"></div><div><div class="risk-name">Capex 可持续性</div><div class="risk-desc">$725B +77% YoY，Amazon FCF 将转负</div></div></div>
+      <div class="risk-item"><div class="risk-dot red"></div><div><div class="risk-name">10Y 利率飙升</div><div class="risk-desc">4.58%，近一年最高。长久期科技股估值承压。</div></div></div>
+      <div class="risk-item"><div class="risk-dot red"></div><div><div class="risk-name">市场宽度背离</div><div class="risk-desc">235 新低 vs 120 新高。Goldman 宽度 2023 底以来最弱。</div></div></div>
+      <div class="risk-item"><div class="risk-dot red"></div><div><div class="risk-name">Mega IPO 供给 $3.5T</div><div class="risk-desc">Anthropic $900B+，管道从 $2.9T 扩至 $3.5T</div></div></div>
+      <div class="risk-item"><div class="risk-dot red"></div><div><div class="risk-name">SMR / 二三线脆弱性</div><div class="risk-desc">SMR 遭集体诉讼 -12.31%；CRCL 净利 -15%</div></div></div>
+    </div>
+  </div>
+
+  <!-- Bubble Score -->
+  <div class="section">
+    <div class="section-title">泡沫评分模型（0-5 分）</div>
+    <div class="score-grid">
+      <div class="score-item"><div class="score-bar-wrap"><div class="score-label">估值泡沫</div><div class="score-bar-bg"><div class="score-bar s5" style="width:80%"></div></div></div><div class="score-num" style="color:var(--red)">4.0</div></div>
+      <div class="score-item"><div class="score-bar-wrap"><div class="score-label">资本开支过热</div><div class="score-bar-bg"><div class="score-bar s5" style="width:80%"></div></div></div><div class="score-num" style="color:var(--red)">4.0</div></div>
+      <div class="score-item"><div class="score-bar-wrap"><div class="score-label">融资脆弱性</div><div class="score-bar-bg"><div class="score-bar s4" style="width:70%"></div></div></div><div class="score-num" style="color:#EA580C">3.5</div></div>
+      <div class="score-item"><div class="score-bar-wrap"><div class="score-label">真实需求兑现</div><div class="score-bar-bg"><div class="score-bar s2" style="width:50%"></div></div></div><div class="score-num" style="color:#84CC16">2.5</div></div>
+      <div class="score-item"><div class="score-bar-wrap"><div class="score-label">供给过剩风险</div><div class="score-bar-bg"><div class="score-bar s3" style="width:60%"></div></div></div><div class="score-num" style="color:var(--accent)">3.0</div></div>
+      <div class="score-item"><div class="score-bar-wrap"><div class="score-label">龙头盈利质量</div><div class="score-bar-bg"><div class="score-bar s1" style="width:40%"></div></div></div><div class="score-num" style="color:var(--green)">2.0</div></div>
+      <div class="score-item"><div class="score-bar-wrap"><div class="score-label">二三线脆弱性</div><div class="score-bar-bg"><div class="score-bar s5" style="width:80%"></div></div></div><div class="score-num" style="color:var(--red)">4.0</div></div>
+      <div class="score-item"><div class="score-bar-wrap"><div class="score-label">信用市场压力</div><div class="score-bar-bg"><div class="score-bar s1" style="width:40%"></div></div></div><div class="score-num" style="color:var(--green)">2.0</div></div>
+      <div class="score-item"><div class="score-bar-wrap"><div class="score-label">市场宽度恶化</div><div class="score-bar-bg"><div class="score-bar s4" style="width:70%"></div></div></div><div class="score-num" style="color:#EA580C">3.5</div></div>
+      <div class="score-item"><div class="score-bar-wrap"><div class="score-label">监管 + 地缘</div><div class="score-bar-bg"><div class="score-bar s1" style="width:40%"></div></div></div><div class="score-num" style="color:var(--green)">2.0</div></div>
+      <div class="score-item" style="grid-column:1/-1"><div class="score-bar-wrap"><div class="score-label">Mega IPO 抽血压力</div><div class="score-bar-bg"><div class="score-bar s5" style="width:90%"></div></div></div><div class="score-num" style="color:var(--red)">4.5</div></div>
+    </div>
+    <div class="score-total-card">
+      <div><div style="font-size:12px;opacity:.6">总分（满分 55）</div><div style="font-size:11px;opacity:.5">较上周 +4 分 &middot; 当前类比</div></div>
+      <div style="text-align:right"><div class="score-era">2000 Q1 顶部附近</div><div class="score-total-val">35 / 55</div></div>
+    </div>
+    <div class="data-note" style="margin-top:8px">关键反证：若 10Y 回落至 4.3% 以下 + 市场宽度恢复（新高 &gt; 新低）→ 评分可降 3-4 分回到震荡区间。若 HY OAS 单周扩张 &gt;30bps → 评分急升至 40+。</div>
+  </div>
+
+  <!-- Holdings -->
+  <div class="section">
+    <div class="section-title">持仓周度处理</div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="holdings-table"><thead><tr><th>代码</th><th>当前状态</th><th>风险变化</th><th>建议动作</th><th>止损 / 触发</th><th>下周重点</th></tr></thead><tbody>
+        <tr><td><span class="ticker">CRCL</span></td><td>Q1: 营收 $694M +20%，净利 $55M -15%；ARC Token $222M 预售</td><td style="color:var(--accent)">&uarr; 中（净利下滑）</td><td><span class="action-badge hold">持有观察</span></td><td style="font-size:12px">净利连续下滑止损；USDC 增速 &gt;25% 可加仓</td><td style="font-size:12px">ARC Token 后续进展</td></tr>
+        <tr><td><span class="ticker">MRVL</span></td><td>$176.89，周五 -3.1%，仍在 ATH 附近</td><td style="color:var(--accent)">&uarr; 中高（利率压力）</td><td><span class="action-badge trim">维持上周减仓</span></td><td style="font-size:12px">跌破 $160 止损；5/27 财报前不加仓</td><td style="font-size:12px">5月27日 Q1 财报</td></tr>
+        <tr><td><span class="ticker">RKLB</span></td><td>ATH $117→$122-130 区间。继续走强。</td><td style="color:var(--red)">&uarr;&uarr; 高（估值极端）</td><td><span class="action-badge stop">已止盈的不回补</span></td><td style="font-size:12px">若回踩 $100 可重新建仓</td><td style="font-size:12px">SpaceX 路演 6 月</td></tr>
+        <tr><td><span class="ticker">QQQ</span></td><td>NDX ~30K 未破，周五 -1.2%，10Y 飙升</td><td style="color:var(--red)">&uarr;&uarr; 高</td><td><span class="action-badge hedge">持有 + 确保 Put 到位</span></td><td style="font-size:12px">NDX 跌破 28,500 减仓</td><td style="font-size:12px">10Y 走势 / 宽度恢复</td></tr>
+        <tr><td><span class="ticker">LITE</span></td><td>$986（回调自 $1,053 ATH）。纳入 Nasdaq 100 + NVDA $2B 投资。GF Value 高估 972%。</td><td style="color:var(--red)">&uarr;&uarr; 极高</td><td><span class="action-badge trim">严格执行移动止损</span></td><td style="font-size:12px">跌破 $850 止损</td><td style="font-size:12px">估值回归风险</td></tr>
+        <tr><td><span class="ticker">SMR</span></td><td>$11.42-$12。+5% 周一后 -12.3% 周二。证券集体诉讼。Q1 收入仅 $0.6M。</td><td style="color:var(--red)">&uarr;&uarr;&uarr; 极高</td><td><span class="action-badge stop">接近止损线 $10</span></td><td style="font-size:12px">跌破 $10 立即止损</td><td style="font-size:12px">ENTRA1 诉讼进展</td></tr>
+      </tbody></table>
+    </div>
+    <div class="data-note">注：持仓方向/成本/止损价/目标价未填写，以上按多头处理。</div>
+  </div>
+
+  <!-- Scenarios -->
+  <div class="section">
+    <div class="section-title">下周三种情景</div>
+    <div class="scenario-grid">
+      <div class="scenario-card up">
+        <div class="scenario-label">情景一：反弹续涨</div>
+        <div class="scenario-prob">25%</div>
+        <div class="scenario-trigger">触发：10Y 回落至 4.4% 以下 + 美中关税利好延续 + NVDA/AMD 订单数据利好</div>
+        <div class="scenario-do"><strong>做什么</strong>持有 MRVL/LITE/QQQ，RKLB 若回踩 $100 可小仓重建</div>
+        <div class="scenario-do" style="color:var(--red)"><strong style="color:var(--red)">不能做</strong>追涨 RKLB/LITE 在 ATH 区域</div>
+      </div>
+      <div class="scenario-card side">
+        <div class="scenario-label">情景二：顶部震荡</div>
+        <div class="scenario-prob">45%</div>
+        <div class="scenario-trigger">触发：10Y 维持 4.5-4.7% + NDX 在 28,500-30,000 区间 + 宽度持续走弱</div>
+        <div class="scenario-do"><strong>做什么</strong>LITE 严格止损；MRVL 财报前观望；QQQ Put 维持</div>
+        <div class="scenario-do" style="color:var(--red)"><strong style="color:var(--red)">不能做</strong>新建重仓多头；取消止损</div>
+      </div>
+      <div class="scenario-card down">
+        <div class="scenario-label">情景三：破位下跌</div>
+        <div class="scenario-prob">30%</div>
+        <div class="scenario-trigger">触发：10Y 破 4.7% / HY OAS 单周 +30bps / NDX 跌破 28,000 / SpaceX S-1 正式公开</div>
+        <div class="scenario-do"><strong>做什么</strong>SMR 立即止损；LITE 减至半仓；QQQ Put 行权；CRCL 清仓</div>
+        <div class="scenario-do" style="color:var(--red)"><strong style="color:var(--red)">不能做</strong>抄底——等 HY OAS 回落再考虑</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action List -->
+  <div class="section">
+    <div class="section-title">下周交易行动清单</div>
+    <div class="card">
+      <div class="action-item"><div class="action-num">1</div><div class="action-body"><div class="a-title a-urgent">确认 QQQ Put 对冲到位</div><div class="a-meta">若上周未买，本周一开盘立即执行。NDX 三次冲 30K 未破 + 10Y 飙升 + 宽度恶化 = 必须对冲。</div></div></div>
+      <div class="action-item"><div class="action-num">2</div><div class="action-body"><div class="a-title a-urgent">SMR：密切监控 $10 止损线</div><div class="a-meta">现价 $11.42，距止损仅 12%。证券诉讼 + Q1 收入仅 $0.6M + ENTRA1 争议 = 高危。</div></div></div>
+      <div class="action-item"><div class="action-num">3</div><div class="action-body"><div class="a-title">LITE：确认止损在 $850</div><div class="a-meta">GF Value 高估 972%。即使 Nasdaq 100 纳入是利好，估值仍然极端。保护利润优先。</div></div></div>
+      <div class="action-item"><div class="action-num">4</div><div class="action-body"><div class="a-title">MRVL：5/27 财报前不加仓</div><div class="a-meta">当前 $177，维持上周减仓后仓位。财报后再决定方向。跌破 $160 止损。</div></div></div>
+      <div class="action-item"><div class="action-num">5</div><div class="action-body"><div class="a-title">RKLB：已止盈部分不回补</div><div class="a-meta">现价 $122-130，持续走强但超买严重。等回踩 $100 或 SpaceX 路演正式宣布后再评估。</div></div></div>
+      <div class="action-item"><div class="action-num">6</div><div class="action-body"><div class="a-title">CRCL：观察 ARC Token 后续 + 净利趋势</div><div class="a-meta">Q1 营收 +20% 但净利 -15%。若下季净利继续恶化，考虑减仓。USDC 增速是正面指标。</div></div></div>
+      <div class="action-item"><div class="action-num">7</div><div class="action-body"><div class="a-title">关注 10Y 收益率方向</div><div class="a-meta">4.58% 是周五水平。若本周破 4.7% → 情景三概率升至 40%+，需快速执行对冲加码。</div></div></div>
+      <div class="action-item"><div class="action-num">8</div><div class="action-body"><div class="a-title">美中关税休战持续性追踪</div><div class="a-meta">3 个月窗口期。关注后续具体协议条款，特别是 H200 出口许可是否正式落地。</div></div></div>
+    </div>
+  </div>
+
+  <!-- Inflection Points -->
+  <div class="section">
+    <div class="section-title">下周必须盯的10个转折点</div>
+    <div class="card">
+      <div class="inflect-item"><div class="inflect-num">01</div><div><div class="inflect-name">10Y 美债收益率走向</div><div class="inflect-desc">4.58% 是关键。若突破 4.7%，长久期科技股将遭受剧烈重估。</div></div></div>
+      <div class="inflect-item"><div class="inflect-num">02</div><div><div class="inflect-name">MRVL Q1 财报（5/27）</div><div class="inflect-desc">43x PE，市场预期极高。超预期才能支撑现价，miss 将引发大幅回调。</div></div></div>
+      <div class="inflect-item"><div class="inflect-num">03</div><div><div class="inflect-name">Nvidia H200 对华出口许可正式落地</div><div class="inflect-desc">Reuters 报道获批，但尚未正式确认。落地 = 利多 NVDA/SMH；被撤 = 系统性风险。</div></div></div>
+      <div class="inflect-item"><div class="inflect-num">04</div><div><div class="inflect-name">SpaceX IPO 路演（预计 6 月）</div><div class="inflect-desc">任何正式日期宣布 = 市场资金分流信号开启。</div></div></div>
+      <div class="inflect-item"><div class="inflect-num">05</div><div><div class="inflect-name">Anthropic 融资 / 估值确认</div><div class="inflect-desc">若 $900B+ 估值 + $30-50B 融资落地，Mega IPO 管道将突破 $3.5T。</div></div></div>
+      <div class="inflect-item"><div class="inflect-num">06</div><div><div class="inflect-name">市场宽度恢复情况</div><div class="inflect-desc">新高/新低比值必须从 120/235 恢复。若持续恶化 → 确认顶部。</div></div></div>
+      <div class="inflect-item"><div class="inflect-num">07</div><div><div class="inflect-name">HY OAS 周变化</div><div class="inflect-desc">~279bps，若单周 +30bps 以上 → 信用市场开始定价风险。</div></div></div>
+      <div class="inflect-item"><div class="inflect-num">08</div><div><div class="inflect-name">NDX 30,000 关口</div><div class="inflect-desc">本周冲击未果。若下周再次冲击失败 → 双顶形态确认。</div></div></div>
+      <div class="inflect-item"><div class="inflect-num">09</div><div><div class="inflect-name">SMR ENTRA1 诉讼进展</div><div class="inflect-desc">证券欺诈集体诉讼 + ENTRA1 合作争议。不利裁决可能导致跌破 $10 止损线。</div></div></div>
+      <div class="inflect-item"><div class="inflect-num">10</div><div><div class="inflect-name">GPU 租赁价格 / TSMC 月度营收</div><div class="inflect-desc">AI 供需平衡的最前沿指标。价格下滑 = 供给过剩早期信号。</div></div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div><strong>数据来源</strong>：CNBC &middot; FRED &middot; Trading Economics &middot; Al Jazeera &middot; TradingKey &middot; TheStreet Pro &middot; ChartMill &middot; GuruFocus &middot; Yahoo Finance<br>数字均来自联网检索，截至 2026-05-15 收盘。标注「无法验证」的数据需每周单独核查。</div>
+    <div style="text-align:right;color:var(--text-3)">由 Claude 生成<br><span style="font-family:var(--mono);font-size:10px">weekly-market-review &middot; v1.1</span></div>
+  </div>
+
+</div>
+</body>
+</html>
